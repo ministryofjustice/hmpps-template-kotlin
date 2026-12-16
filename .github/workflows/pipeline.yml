@@ -67,8 +67,10 @@ jobs:
 
     uses: ministryofjustice/hmpps-github-actions/.github/workflows/docker_build_ecr.yml@v2 # WORKFLOW_VERSION
     needs:
+      - app_version
       - gradle_verify
     with:
+      image_version: ${{ needs.app_version.outputs.version }}
       additional_docker_tag: ${{ inputs.additional_docker_tag }}
       push: ${{ inputs.push || inputs.push == null }}
       docker_multiplatform: false
